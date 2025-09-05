@@ -10,11 +10,13 @@ public class Lift implements Subsystem {
     public static final Lift INSTANCE = new Lift();
     private Lift() { }
 
-    private final MotorEx lift = new MotorEx("lift");
+    private final MotorEx liftl = new MotorEx("liftl");
+    private final MotorEx liftr = new MotorEx("liftr");
+
 
     private final ControlSystem lift_controller = ControlSystem.builder()
-            .posPid(0.005, 0, 0)
-            .elevatorFF(0)
+            .posPid(0.005, 0, 0) //lift_controller
+            .elevatorFF(0) //compensates for gravity (as i like to call it anti-gravity) hehehe
             .build();
 
     private enum lift_positions {
@@ -53,6 +55,8 @@ public class Lift implements Subsystem {
 
     @Override
     public void periodic() {
-        lift.setPower(lift_controller.calculate(lift.getState()));
+        liftl.setPower(lift_controller.calculate(liftl.getState()));
+        liftr.setPower(lift_controller.calculate(liftr.getState()));
+
     }
 }
